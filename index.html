@@ -1,0 +1,644 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Creed-to-Commerce™ CRM — Balanced Middle Path Academy</title>
+<style>
+  :root{
+    --green:#0b3d2e; --green2:#145c45; --green3:#1d7a5c; --gold:#d4af37; --gold2:#b8932b;
+    --bg:#f3f6f4; --card:#ffffff; --text:#15302a; --muted:#647a72; --danger:#b42318;
+    --line:#dde7e1; --soft:#eef5f1; --shadow:0 2px 10px rgba(11,61,46,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+  /* ---------- Header ---------- */
+  header{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;padding:14px 22px;border-bottom:4px solid var(--gold)}
+  .bismillah{font-family:"Traditional Arabic","Amiri","Scheherazade New",serif;font-size:26px;line-height:1.2;color:var(--gold);text-align:center;direction:rtl;margin:0 0 6px}
+  .htitle{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px}
+  header h1{margin:0;font-size:23px;letter-spacing:.2px}
+  .subtitle{margin-top:4px;color:#e3f1ea;font-size:13px;max-width:760px}
+  .sig{color:var(--gold);font-size:12px;font-weight:bold}
+  /* ---------- Layout ---------- */
+  .app{display:grid;grid-template-columns:248px 1fr;min-height:calc(100vh - 96px)}
+  nav{background:#082f23;color:#fff;padding:16px;overflow:auto}
+  .brand{font-weight:bold;color:var(--gold);margin:2px 0 14px;font-size:14px}
+  .tab{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:transparent;color:#eaf3ef;border:1px solid rgba(255,255,255,.10);padding:11px 12px;margin:7px 0;border-radius:10px;cursor:pointer;font-size:14px;transition:.15s}
+  .tab .ic{width:8px;height:8px;border-radius:50%;background:var(--gold);opacity:.5;flex:none}
+  .tab:hover,.tab.active{background:rgba(255,255,255,.12);border-color:var(--gold)}
+  .tab.active .ic{opacity:1}
+  .navhint{margin-top:16px;font-size:11px;color:#9fc1b4;line-height:1.6}
+  main{padding:22px;overflow:auto}
+  .panel{display:none;animation:fade .25s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  /* ---------- Common UI ---------- */
+  .section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 0 16px;flex-wrap:wrap}
+  .section-title h2{margin:0;color:var(--green);font-size:21px}
+  .section-title p{margin:2px 0 0;color:var(--muted);font-size:13px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+  .metric{font-size:26px;font-weight:bold;color:var(--green);line-height:1.1}
+  .label{color:var(--muted);font-size:12.5px;margin-top:5px}
+  h3{color:var(--green);margin:0 0 10px}
+  form{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .full{grid-column:1/-1}
+  label{font-weight:bold;font-size:12.5px;display:block;margin-bottom:4px;color:#33524a}
+  input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;font-size:14px;background:#fff;color:var(--text);font-family:inherit}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--green3);outline-offset:1px;border-color:var(--green3)}
+  textarea{min-height:78px;resize:vertical}
+  .buttons{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+  .btn{border:none;border-radius:9px;padding:10px 15px;cursor:pointer;background:var(--green);color:#fff;font-weight:bold;font-size:13.5px;transition:.15s}
+  .btn:hover{background:var(--green2)}
+  .btn.secondary{background:var(--soft);color:var(--green);border:1px solid var(--line)}
+  .btn.secondary:hover{background:#e2efe8}
+  .btn.gold{background:var(--gold);color:#2a2208}
+  .btn.gold:hover{background:var(--gold2)}
+  .btn.danger{background:var(--danger)}
+  .btn.danger:hover{background:#922315}
+  .btn.tiny{padding:5px 9px;font-size:12px;border-radius:7px}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+  th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;font-size:13px;vertical-align:top}
+  th{background:var(--soft);color:var(--green);position:sticky;top:0}
+  tr:hover{background:#fbfdfc}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .toolbar input,.toolbar select{max-width:240px}
+  .badge{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--green);font-size:11.5px;font-weight:bold;white-space:nowrap}
+  .pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:bold;color:#fff}
+  .note{background:#fff8df;border:1px solid #f0d889;color:#5b4a12;padding:13px 14px;border-radius:11px;margin:14px 0;font-size:13.5px}
+  .chart{height:16px;background:#e6efe9;border-radius:999px;overflow:hidden}
+  .bar{height:100%;background:linear-gradient(90deg,var(--green2),var(--gold));width:0%;transition:width .5s}
+  .footer{font-size:12px;color:var(--muted);margin-top:30px;text-align:center;padding-top:14px;border-top:1px solid var(--line)}
+  .small{font-size:12px;color:var(--muted)}
+  .empty{padding:26px;text-align:center;color:var(--muted);font-size:13.5px}
+  /* ---------- Journey board (signature) ---------- */
+  .funnel{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+  .fstep{flex:1;min-width:110px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px;text-align:center}
+  .fstep .n{font-size:22px;font-weight:bold;color:var(--green)}
+  .fstep .v{font-size:11px;color:var(--muted)}
+  .board{display:grid;grid-template-columns:repeat(6,minmax(190px,1fr));gap:11px;overflow-x:auto;padding-bottom:6px}
+  .col{background:#eef4f1;border:1px solid var(--line);border-radius:13px;padding:10px;min-height:120px}
+  .colhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .colhead .name{font-weight:bold;color:var(--green);font-size:13px}
+  .colhead .cnt{background:var(--green);color:#fff;border-radius:999px;font-size:11px;padding:1px 8px;font-weight:bold}
+  .coltag{font-size:10.5px;color:var(--muted);margin:-4px 0 8px}
+  .jcard{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:10px;margin-bottom:9px;box-shadow:var(--shadow)}
+  .jcard .jn{font-weight:bold;font-size:13px;color:var(--text)}
+  .jcard .jm{font-size:11.5px;color:var(--muted);margin:2px 0}
+  .jcard .act{font-size:11.5px;background:var(--soft);border-radius:7px;padding:6px 8px;margin:7px 0;color:#234940}
+  .jcard .due{font-size:11px;font-weight:bold}
+  .due.over{color:var(--danger)} .due.soon{color:var(--gold2)} .due.ok{color:var(--green3)}
+  .jbtns{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+  .nav-arrow{cursor:pointer;background:var(--soft);border:1px solid var(--line);border-radius:7px;padding:4px 8px;font-size:12px;font-weight:bold;color:var(--green)}
+  .nav-arrow:hover{background:var(--green);color:#fff}
+  /* ---------- Modal ---------- */
+  .modal{display:none;position:fixed;inset:0;background:rgba(8,47,35,.55);z-index:50;align-items:center;justify-content:center;padding:18px}
+  .modal.open{display:flex}
+  .modal .box{background:#fff;border-radius:14px;max-width:560px;width:100%;padding:20px;max-height:90vh;overflow:auto;border-top:5px solid var(--gold)}
+  .modal h3{display:flex;justify-content:space-between;align-items:center}
+  .closex{cursor:pointer;color:var(--muted);font-weight:bold;font-size:20px;background:none;border:none}
+  .tmpl{background:var(--soft);border:1px dashed var(--line);border-radius:9px;padding:11px;font-size:13px;white-space:pre-wrap;margin:8px 0}
+  /* ---------- Responsive ---------- */
+  @media(max-width:980px){.app{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}form{grid-template-columns:1fr}.board{grid-template-columns:repeat(6,minmax(170px,1fr))}}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}.toolbar input,.toolbar select{max-width:100%}.htitle{flex-direction:column;align-items:flex-start}}
+  @media print{nav,.buttons,.toolbar,.no-print,.jbtns,.modal{display:none!important}.app{display:block}main{padding:0}.panel{display:block!important;page-break-after:always}.card{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+  <div class="htitle">
+    <div>
+      <h1>Creed-to-Commerce™ CRM</h1>
+      <div class="subtitle">A flow-driven relationship &amp; revenue system that walks every contact through the Creed-to-Commerce™ client journey — and tells you the next right action at each stage.</div>
+    </div>
+    <div class="sig">The Balanced Middle Path Academy, LLC</div>
+  </div>
+</header>
+
+<div class="app">
+  <nav>
+    <div class="brand">BMPA — Professor Ansari</div>
+    <button class="tab active" onclick="showTab('dashboard',this)"><span class="ic"></span>Dashboard</button>
+    <button class="tab" onclick="showTab('journey',this)"><span class="ic"></span>Client Journey Flow</button>
+    <button class="tab" onclick="showTab('contacts',this)"><span class="ic"></span>Contacts &amp; Prospects</button>
+    <button class="tab" onclick="showTab('followups',this)"><span class="ic"></span>Follow-up Flow</button>
+    <button class="tab" onclick="showTab('products',this)"><span class="ic"></span>Digital Products</button>
+    <button class="tab" onclick="showTab('apps',this)"><span class="ic"></span>App Portfolio</button>
+    <button class="tab" onclick="showTab('students',this)"><span class="ic"></span>Students &amp; Courses</button>
+    <button class="tab" onclick="showTab('projects',this)"><span class="ic"></span>Projects &amp; Tasks</button>
+    <button class="tab" onclick="showTab('finance',this)"><span class="ic"></span>Revenue &amp; Expenses</button>
+    <button class="tab" onclick="showTab('compliance',this)"><span class="ic"></span>Shariah Compliance</button>
+    <button class="tab" onclick="showTab('reports',this)"><span class="ic"></span>Reports / Export</button>
+    <div class="navhint">All data is saved privately in this browser. Export a backup before clearing data or switching devices.</div>
+  </nav>
+
+  <main id="main">
+
+    <!-- ================= DASHBOARD ================= -->
+    <section id="dashboard" class="panel active">
+      <div class="section-title">
+        <div><h2>Executive Dashboard</h2><p>Your pipeline, revenue, and obligations at a glance.</p></div>
+        <button class="btn secondary no-print" onclick="window.print()">Print / Save PDF</button>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="metric" id="mContacts">0</div><div class="label">Contacts in journey</div></div>
+        <div class="card"><div class="metric" id="mLeads">0</div><div class="label">Active (not yet client)</div></div>
+        <div class="card"><div class="metric" id="mRevenue">$0</div><div class="label">Recorded revenue</div></div>
+        <div class="card"><div class="metric" id="mDue">0</div><div class="label">Follow-ups due</div></div>
+      </div>
+
+      <div class="card">
+        <h3>Creed-to-Commerce™ Funnel</h3>
+        <div class="funnel" id="funnel"></div>
+        <p class="small" id="funnelText"></p>
+      </div>
+
+      <div class="card">
+        <h3>Monthly Revenue Goal</h3>
+        <label for="goal">Goal amount ($)</label>
+        <input id="goal" type="number" value="1000" onchange="saveSettings()" style="max-width:240px">
+        <div class="chart" style="margin-top:12px"><div class="bar" id="goalBar"></div></div>
+        <p class="small" id="goalText"></p>
+      </div>
+
+      <div class="note"><b>Coach note, Professor Ansari:</b> the barakah is in the follow-up. Open the <b>Follow-up Flow</b> first thing each morning, clear what is due, then advance two contacts one stage down the journey. Consistency compounds — <em>“The most beloved deeds to Allah are the most consistent, even if small.”</em> (al-Bukhārī &amp; Muslim)</div>
+    </section>
+
+    <!-- ================= CLIENT JOURNEY FLOW ================= -->
+    <section id="journey" class="panel">
+      <div class="section-title">
+        <div><h2>Client Journey Flow</h2><p>Every contact flows left → right. Move them one stage at a time; the app sets the next action and follow-up date for you.</p></div>
+        <button class="btn no-print" onclick="showTab('contacts',document.querySelectorAll('.tab')[2])">+ Add a contact</button>
+      </div>
+      <div class="board" id="board"></div>
+      <div class="note" id="stageGuide"></div>
+    </section>
+
+    <!-- ================= CONTACTS ================= -->
+    <section id="contacts" class="panel">
+      <div class="section-title"><div><h2>Contacts &amp; Prospects</h2><p>Your master relationship list. Each person carries a journey stage, value, and next action.</p></div></div>
+      <div class="card">
+        <form id="contactForm">
+          <div><label>Name</label><input name="name" placeholder="Full name" required></div>
+          <div><label>Email</label><input name="email" type="email" placeholder="name@example.com"></div>
+          <div><label>Phone / WhatsApp</label><input name="phone" placeholder="+1…"></div>
+          <div><label>Type</label><select name="type"><option>Prospect</option><option>Student</option><option>Client</option><option>Affiliate</option><option>Investor</option><option>Partner</option><option>App Buyer</option><option>Newsletter Subscriber</option></select></div>
+          <div><label>Journey stage</label><select name="stage" id="newStage"></select></div>
+          <div><label>Estimated value ($)</label><input name="value" type="number" step="0.01" placeholder="0.00"></div>
+          <div><label>Lead source</label><input name="source" placeholder="Instagram, referral, Payhip…"></div>
+          <div><label>Follow-up date</label><input name="followup" type="date"></div>
+          <div class="full"><label>Tags</label><input name="tags" placeholder="Islamic finance, real estate, app buyer"></div>
+          <div class="full"><label>Notes / relationship history</label><textarea name="notes" placeholder="Context that helps you serve them well"></textarea></div>
+        </form>
+        <div class="buttons">
+          <button class="btn" onclick="addContact()">Save contact</button>
+          <button class="btn secondary" onclick="clearForm('contactForm')">Clear</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <input id="contactSearch" oninput="renderContacts()" placeholder="Search contacts…">
+        <select id="contactFilter" onchange="renderContacts()"><option value="">All types</option><option>Prospect</option><option>Student</option><option>Client</option><option>Affiliate</option><option>Investor</option><option>Partner</option><option>App Buyer</option><option>Newsletter Subscriber</option></select>
+        <select id="stageFilter" onchange="renderContacts()"><option value="">All stages</option></select>
+        <button class="btn secondary no-print" onclick="copyTable('contactsTable')">Copy table</button>
+      </div>
+      <div class="card"><table id="contactsTable"><thead><tr><th>Name</th><th>Type</th><th>Stage</th><th>Value</th><th>Next action</th><th>Follow-up</th><th class="no-print">Actions</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <!-- ================= FOLLOW-UP FLOW ================= -->
+    <section id="followups" class="panel">
+      <div class="section-title"><div><h2>Follow-up Flow</h2><p>Everything with a follow-up date, sorted by urgency. Clear this list daily.</p></div></div>
+      <div class="card"><table id="followTable"><thead><tr><th>Due</th><th>Name</th><th>Stage</th><th>Next action</th><th class="no-print">Actions</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <!-- ================= PRODUCTS ================= -->
+    <section id="products" class="panel">
+      <div class="section-title"><div><h2>Digital Products</h2><p>eBooks, HTML apps, courses, bundles. Revenue is units × price.</p></div></div>
+      <div class="card">
+        <form id="productForm">
+          <div><label>Title</label><input name="title" placeholder="Product / eBook / Course" required></div>
+          <div><label>Category</label><select name="category"><option>eBook</option><option>HTML App</option><option>Course</option><option>Bundle</option><option>Manual</option><option>Spreadsheet</option></select></div>
+          <div><label>Price ($)</label><input name="price" type="number" step="0.01" placeholder="0.00"></div>
+          <div><label>Units sold</label><input name="sales" type="number" placeholder="0"></div>
+          <div class="full"><label>Platform</label><input name="platform" placeholder="Payhip, Vercel, Gumroad, Website"></div>
+          <div class="full"><label>Notes</label><textarea name="notes" placeholder="Offer notes / audience / improvements"></textarea></div>
+        </form>
+        <div class="buttons"><button class="btn" onclick="addRecord('products','productForm')">Save product</button><button class="btn secondary" onclick="clearForm('productForm')">Clear</button></div>
+      </div>
+      <div class="card"><table id="productsTable"><thead><tr><th>Title</th><th>Category</th><th>Price</th><th>Units</th><th>Revenue</th><th>Platform</th><th>Notes</th><th class="no-print">Action</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <!-- ================= APPS ================= -->
+    <section id="apps" class="panel">
+      <div class="section-title"><div><h2>App Portfolio Manager</h2><p>Track every single-file HTML app from idea to deployment.</p></div></div>
+      <div class="card">
+        <form id="appForm">
+          <div><label>App name</label><input name="name" placeholder="App name" required></div>
+          <div><label>Status</label><select name="status"><option>Idea</option><option>Prompt Drafted</option><option>Building</option><option>Deployed</option><option>Needs Fix</option><option>For Sale</option></select></div>
+          <div><label>Vercel / Website URL</label><input name="url" placeholder="myapp.vercel.app"></div>
+          <div><label>GitHub repo</label><input name="repo" placeholder="github.com/…"></div>
+          <div class="full"><label>Price ($)</label><input name="price" type="number" step="0.01" placeholder="0.00"></div>
+          <div class="full"><label>Features / bug notes / next upgrade</label><textarea name="features" placeholder="Key features, fixes, roadmap"></textarea></div>
+        </form>
+        <div class="buttons"><button class="btn" onclick="addRecord('apps','appForm')">Save app</button><button class="btn secondary" onclick="clearForm('appForm')">Clear</button></div>
+      </div>
+      <div class="card"><table id="appsTable"><thead><tr><th>Name</th><th>Status</th><th>URL</th><th>Repo</th><th>Price</th><th>Features / Notes</th><th class="no-print">Action</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <!-- ================= STUDENTS ================= -->
+    <section id="students" class="panel">
+      <div class="section-title"><div><h2>Students &amp; Courses</h2><p>Track learners through enrollment, progress, and certification.</p></div></div>
+      <div class="card">
+        <form id="studentForm">
+          <div><label>Student name</label><input name="student" placeholder="Learner name" required></div>
+          <div><label>Course / program</label><input name="course" placeholder="Course / program"></div>
+          <div><label>Progress</label><select name="progress"><option>Inquiry</option><option>Enrolled</option><option>Active</option><option>Completed</option><option>Needs Follow-up</option></select></div>
+          <div><label>Amount paid ($)</label><input name="paid" type="number" step="0.01" placeholder="0.00"></div>
+          <div class="full"><label>Certificate status</label><input name="certificate" placeholder="Not issued / Issued"></div>
+          <div class="full"><label>Notes</label><textarea name="notes" placeholder="Learning notes / coaching needs"></textarea></div>
+        </form>
+        <div class="buttons"><button class="btn" onclick="addRecord('students','studentForm')">Save student</button><button class="btn secondary" onclick="clearForm('studentForm')">Clear</button></div>
+      </div>
+      <div class="card"><table id="studentsTable"><thead><tr><th>Student</th><th>Course</th><th>Progress</th><th>Paid</th><th>Certificate</th><th>Notes</th><th class="no-print">Action</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section id="projects" class="panel">
+      <div class="section-title"><div><h2>Projects &amp; Tasks</h2><p>Your operational to-do engine across apps, books, marketing, and clients.</p></div></div>
+      <div class="card">
+        <form id="taskForm">
+          <div><label>Task / project</label><input name="task" placeholder="What needs doing" required></div>
+          <div><label>Priority</label><select name="priority"><option>High</option><option>Medium</option><option>Low</option></select></div>
+          <div><label>Status</label><select name="status"><option>Open</option><option>In Progress</option><option>Waiting</option><option>Done</option></select></div>
+          <div><label>Due date</label><input name="due" type="date"></div>
+          <div class="full"><label>Category</label><input name="category" placeholder="App, Book, Marketing, Client"></div>
+          <div class="full"><label>Notes / next action</label><textarea name="notes" placeholder="Next concrete step"></textarea></div>
+        </form>
+        <div class="buttons"><button class="btn" onclick="addRecord('tasks','taskForm')">Save task</button><button class="btn secondary" onclick="clearForm('taskForm')">Clear</button></div>
+      </div>
+      <div class="card"><table id="tasksTable"><thead><tr><th>Task</th><th>Priority</th><th>Status</th><th>Due</th><th>Category</th><th>Notes</th><th class="no-print">Action</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <!-- ================= FINANCE ================= -->
+    <section id="finance" class="panel">
+      <div class="section-title"><div><h2>Revenue &amp; Expenses</h2><p>Every money event, screened for Shariah compliance.</p></div></div>
+      <div class="card">
+        <form id="financeForm">
+          <div><label>Date</label><input name="date" type="date" required></div>
+          <div><label>Type</label><select name="type"><option>Revenue</option><option>Expense</option></select></div>
+          <div><label>Source / vendor / product</label><input name="source" placeholder="Where it came from / went"></div>
+          <div><label>Amount ($)</label><input name="amount" type="number" step="0.01" placeholder="0.00" required></div>
+          <div class="full"><label>Shariah status</label><select name="halal"><option>Halal / Permissible</option><option>Needs Review</option><option>Not Permissible</option></select></div>
+          <div class="full"><label>Notes</label><textarea name="notes" placeholder="Notes"></textarea></div>
+        </form>
+        <div class="buttons"><button class="btn" onclick="addRecord('finance','financeForm')">Save entry</button><button class="btn secondary" onclick="clearForm('financeForm')">Clear</button></div>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="metric" id="revTotal">$0</div><div class="label">Revenue</div></div>
+        <div class="card"><div class="metric" id="expTotal">$0</div><div class="label">Expenses</div></div>
+        <div class="card"><div class="metric" id="profitTotal">$0</div><div class="label">Profit</div></div>
+        <div class="card"><div class="metric" id="reviewTotal">0</div><div class="label">Needs Shariah review</div></div>
+      </div>
+      <div class="card"><table id="financeTable"><thead><tr><th>Date</th><th>Type</th><th>Source</th><th>Amount</th><th>Compliance</th><th>Notes</th><th class="no-print">Action</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <!-- ================= COMPLIANCE ================= -->
+    <section id="compliance" class="panel">
+      <div class="section-title"><div><h2>Shariah Business Compliance</h2><p>Screen offers, partnerships, products, ads, and contracts before they launch.</p></div></div>
+      <div class="card">
+        <form id="complianceForm">
+          <div><label>Business activity / offer</label><input name="item" placeholder="What you are screening" required></div>
+          <div><label>Status</label><select name="status"><option>Compliant</option><option>Needs Scholar Review</option><option>Revise Terms</option><option>Reject</option></select></div>
+          <div class="full"><label>Area</label><select name="area"><option>Riba Avoidance</option><option>Gharar / Excessive Uncertainty</option><option>Halal Product</option><option>Advertising Ethics</option><option>Contract Clarity</option><option>Zakat / Charity</option></select></div>
+          <div class="full"><label>Evidence, concern, correction needed</label><textarea name="notes" placeholder="Document the ruling and its basis"></textarea></div>
+        </form>
+        <div class="buttons"><button class="btn" onclick="addRecord('compliance','complianceForm')">Save review</button><button class="btn secondary" onclick="clearForm('complianceForm')">Clear</button></div>
+      </div>
+      <div class="card"><table id="complianceTable"><thead><tr><th>Item</th><th>Status</th><th>Area</th><th>Notes</th><th class="no-print">Action</th></tr></thead><tbody></tbody></table></div>
+      <div class="card">
+        <h3>Ahlus Sunnah Reference Anchors</h3>
+        <p class="small">Quick reminders for screening business activity. Always return to the Qur’ān, the authentic Sunnah, and qualified scholars for binding rulings.</p>
+        <table><thead><tr><th>Area</th><th>Principle</th><th>Scholarly anchor</th></tr></thead><tbody>
+          <tr><td>Riba</td><td>Allah permitted trade and forbade riba; interest-based income and lending are impermissible.</td><td>Qur’ān 2:275; Ibn Taymiyyah &amp; Ibn al-Qayyim on the harms of riba</td></tr>
+          <tr><td>Gharar</td><td>Avoid excessive uncertainty and ambiguity in contracts and offers.</td><td>Reported prohibition of the sale of gharar (Muslim); discussed by Ibn al-Qayyim</td></tr>
+          <tr><td>Halal product</td><td>The earning and the product must both be lawful; “Allah is Pure and accepts only what is pure.”</td><td>Hadith (Muslim); Ibn Bāz &amp; Ibn ʿUthaymīn on lawful earnings</td></tr>
+          <tr><td>Truthful dealing</td><td>No deception in marketing; transparency builds barakah.</td><td>“Whoever deceives is not of us” (Muslim); al-Albānī authentications</td></tr>
+          <tr><td>Zakat &amp; charity</td><td>Purify wealth; account for zakat on qualifying business assets.</td><td>Qur’ān 9:103; rulings of Ibn ʿUthaymīn &amp; Ibn Bāz</td></tr>
+        </tbody></table>
+        <p class="small" style="margin-top:10px"><em>Compiled as a working aid by The Balanced Middle Path Academy, not a fatwa. Confirm specifics with a trusted scholar.</em></p>
+      </div>
+    </section>
+
+    <!-- ================= REPORTS ================= -->
+    <section id="reports" class="panel">
+      <div class="section-title"><div><h2>Reports / Export Center</h2><p>Back up, move, and report on your data.</p></div></div>
+      <div class="card">
+        <h3>Data portability</h3>
+        <p class="small">Export a backup before clearing browser data or moving to another computer.</p>
+        <div class="buttons">
+          <button class="btn" onclick="exportJSON()">Export full backup (JSON)</button>
+          <button class="btn secondary" onclick="downloadCSV('contacts')">Contacts CSV</button>
+          <button class="btn secondary" onclick="downloadCSV('finance')">Finance CSV</button>
+          <button class="btn secondary" onclick="downloadCSV('products')">Products CSV</button>
+          <button class="btn secondary" onclick="window.print()">Print / Save PDF</button>
+          <button class="btn danger" onclick="resetAll()">Reset all data</button>
+        </div>
+        <label style="margin-top:12px">Import backup (JSON)</label>
+        <input type="file" accept="application/json" onchange="importJSON(event)">
+      </div>
+      <div class="card">
+        <h3>Deploy to Vercel (your workflow)</h3>
+        <ol class="small" style="line-height:1.9">
+          <li>Save this file as <b>index.html</b>.</li>
+          <li>Create a new GitHub repository and upload <b>index.html</b>.</li>
+          <li>Open Vercel → Import the GitHub repo → Deploy.</li>
+          <li>Future edits: push to GitHub → Vercel auto-deploys.</li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="footer">Developed and compiled by Professor Zaid Adib Ansari · The Balanced Middle Path Academy, LLC · <b>Creed-to-Commerce™</b></div>
+  </main>
+</div>
+
+<!-- ================= MODAL ================= -->
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="box">
+    <h3><span id="modalTitle">Next action</span><button class="closex" onclick="closeModal()">×</button></h3>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   FLOW DEFINITION — the Creed-to-Commerce™ journey state machine.
+   Each stage carries: the coded next-best-action, a copy-ready message
+   template, and the number of days until the next follow-up.
+   ===================================================================== */
+const STAGES=[
+  {key:'Creed',      tag:'Trust & Alignment', followDays:3,
+   action:'Lead with value, not the offer. Share a beneficial post, ayah, or insight so they see your sincerity first.',
+   template:c=>`Assalamu alaikum${c.name?' '+firstName(c.name):''},\n\nI share short, beneficial reminders on building halal income the Balanced Middle Path way. No pressure — just benefit, in shā’ Allah.\n\n— Professor Ansari, BMPA`},
+  {key:'Connect',    tag:'Capture & Engage', followDays:4,
+   action:'Capture their contact and one real need. Add them to your newsletter and confirm their biggest challenge.',
+   template:c=>`Assalamu alaikum${c.name?' '+firstName(c.name):''},\n\nBarak Allahu feek for connecting. So I can serve you well: what is the one challenge you most want to solve in your halal business or income right now?\n\n— Professor Ansari, BMPA`},
+  {key:'Consult',    tag:'Discern & Diagnose', followDays:2,
+   action:'Run a discovery conversation. Use the Collaboration Compass to confirm fit and alignment before proposing anything.',
+   template:c=>`Assalamu alaikum${c.name?' '+firstName(c.name):''},\n\nLet’s set a short call so I understand your situation properly and we check that working together is the right fit, bi’idhnillah. Which day suits you this week?\n\n— Professor Ansari, BMPA`},
+  {key:'Convert',    tag:'Offer & Close', followDays:2,
+   action:'Make a clear, gharar-free offer with transparent terms and price. Send the proposal and one follow-up.',
+   template:c=>`Assalamu alaikum${c.name?' '+firstName(c.name):''},\n\nBased on our conversation, here is what I recommend and the exact scope, timeline, and price — all clear and transparent, no hidden terms. Shall I send it across?\n\n— Professor Ansari, BMPA`},
+  {key:'Commerce',   tag:'Deliver Excellently', followDays:7,
+   action:'Deliver with ihsan. Confirm payment is recorded in Finance, deliver on time, and exceed the promise.',
+   template:c=>`Assalamu alaikum${c.name?' '+firstName(c.name):''},\n\nYour order/program is confirmed — barak Allahu feek for your trust. Here is what to expect next and how to reach me if you need anything.\n\n— Professor Ansari, BMPA`},
+  {key:'Continuity', tag:'Retain & Refer', followDays:30,
+   action:'Nurture the relationship for the long term. Check in, ask for a testimonial, and invite a referral.',
+   template:c=>`Assalamu alaikum${c.name?' '+firstName(c.name):''},\n\nChecking in — how are things going since we worked together? If it benefited you, I’d be grateful for a short testimonial, and for anyone you feel I could help.\n\nJazak Allahu khayran — Professor Ansari, BMPA`}
+];
+const STAGE_KEYS=STAGES.map(s=>s.key);
+function stageDef(k){return STAGES.find(s=>s.key===k)||STAGES[0]}
+function firstName(n){return String(n).trim().split(/\s+/)[0]}
+
+/* ===================== DATA LAYER ===================== */
+const DBKEY='c2c_crm_v1';
+let db=JSON.parse(localStorage.getItem(DBKEY)||'{}');
+const groups=['contacts','products','apps','students','tasks','finance','compliance'];
+groups.forEach(g=>{if(!db[g])db[g]=[]});
+if(!db.settings)db.settings={goal:1000};
+/* migrate older contacts that lack a stage */
+db.contacts.forEach(c=>{if(!c.stage||!STAGE_KEYS.includes(c.stage))c.stage='Creed'});
+
+function persist(){localStorage.setItem(DBKEY,JSON.stringify(db))}
+function save(){persist();refreshAll()}
+
+/* ===================== HELPERS ===================== */
+function esc(s){return String(s??'').replace(/[&<>'"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[m]))}
+function money(n){return '$'+(Number(n)||0).toLocaleString(undefined,{maximumFractionDigits:2})}
+function todayStr(){return new Date().toISOString().slice(0,10)}
+function addDays(n){const d=new Date();d.setDate(d.getDate()+Number(n||0));return d.toISOString().slice(0,10)}
+function link(url){if(!url)return'';let u=url.startsWith('http')?url:'https://'+url;return `<a href="${esc(u)}" target="_blank" rel="noopener">Open</a>`}
+function dueClass(d){if(!d)return'';const diff=(new Date(d)-new Date(todayStr()))/86400000;return diff<0?'over':diff<=2?'soon':'ok'}
+function clearForm(id){document.getElementById(id).reset()}
+
+/* ===================== GENERIC RECORDS ===================== */
+function formData(formId){const fd=new FormData(document.getElementById(formId));let obj={id:Date.now(),created:todayStr()};fd.forEach((v,k)=>obj[k]=v);return obj}
+function addRecord(group,formId){const f=document.getElementById(formId);if(!f.reportValidity())return;db[group].push(formData(formId));f.reset();save()}
+function del(group,id){if(confirm('Delete this record? This cannot be undone.')){db[group]=db[group].filter(x=>x.id!==id);save()}}
+
+/* ===================== CONTACTS + FLOW ENGINE ===================== */
+function addContact(){
+  const f=document.getElementById('contactForm');
+  if(!f.reportValidity())return;
+  const c=formData('contactForm');
+  const def=stageDef(c.stage);
+  c.nextAction=def.action;
+  if(!c.followup)c.followup=addDays(def.followDays);
+  c.history=[{date:todayStr(),event:'Entered '+c.stage}];
+  db.contacts.push(c);
+  f.reset();
+  document.getElementById('newStage').value='Creed';
+  save();
+}
+/* The core flow transition: move a contact between stages and recompute its coded next action + follow-up. */
+function moveStage(id,dir){
+  const c=db.contacts.find(x=>x.id===id);if(!c)return;
+  let i=STAGE_KEYS.indexOf(c.stage); i=Math.max(0,Math.min(STAGE_KEYS.length-1,i+dir));
+  const newKey=STAGE_KEYS[i];
+  if(newKey===c.stage)return;
+  c.stage=newKey;
+  const def=stageDef(newKey);
+  c.nextAction=def.action;
+  c.followup=addDays(def.followDays);
+  if(newKey==='Commerce'||newKey==='Continuity')c.type='Client';
+  (c.history=c.history||[]).push({date:todayStr(),event:'Moved to '+newKey});
+  save();
+}
+function setStage(id,key){
+  const c=db.contacts.find(x=>x.id===id);if(!c)return;
+  c.stage=key;const def=stageDef(key);
+  c.nextAction=def.action;c.followup=addDays(def.followDays);
+  (c.history=c.history||[]).push({date:todayStr(),event:'Set to '+key});
+  save();
+}
+function markFollowed(id){
+  const c=db.contacts.find(x=>x.id===id);if(!c)return;
+  const def=stageDef(c.stage);
+  c.followup=addDays(def.followDays);
+  (c.history=c.history||[]).push({date:todayStr(),event:'Followed up'});
+  save();
+}
+
+/* ===================== MODAL (message template) ===================== */
+function openTemplate(id){
+  const c=db.contacts.find(x=>x.id===id);if(!c)return;
+  const def=stageDef(c.stage);
+  document.getElementById('modalTitle').textContent=c.name+' — '+c.stage+' ('+def.tag+')';
+  const msg=def.template(c);
+  document.getElementById('modalBody').innerHTML=
+    `<p class="small"><b>Next best action:</b> ${esc(def.action)}</p>
+     <p class="small"><b>Copy-ready message:</b></p>
+     <div class="tmpl" id="tmplText">${esc(msg)}</div>
+     <div class="buttons">
+       <button class="btn" onclick="copyText('tmplText')">Copy message</button>
+       <button class="btn secondary" onclick="markFollowed(${c.id});closeModal()">Mark followed up</button>
+     </div>
+     <p class="small">History: ${(c.history||[]).map(h=>esc(h.date+' · '+h.event)).join(' &nbsp;|&nbsp; ')||'—'}</p>`;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function copyText(id){navigator.clipboard.writeText(document.getElementById(id).innerText).then(()=>alert('Message copied.'))}
+
+/* ===================== RENDERERS ===================== */
+function renderContacts(){
+  const q=(document.getElementById('contactSearch')?.value||'').toLowerCase();
+  const f=document.getElementById('contactFilter')?.value||'';
+  const sf=document.getElementById('stageFilter')?.value||'';
+  const rows=db.contacts
+    .filter(x=>(!f||x.type===f)&&(!sf||x.stage===sf)&&JSON.stringify(x).toLowerCase().includes(q))
+    .sort((a,b)=>STAGE_KEYS.indexOf(a.stage)-STAGE_KEYS.indexOf(b.stage))
+    .map(x=>`<tr>
+      <td><b>${esc(x.name)}</b><div class="small">${esc(x.email||'')} ${x.phone?'· '+esc(x.phone):''}</div></td>
+      <td><span class="badge">${esc(x.type)}</span></td>
+      <td><span class="badge">${esc(x.stage)}</span></td>
+      <td>${x.value?money(x.value):''}</td>
+      <td class="small">${esc(x.nextAction||stageDef(x.stage).action)}</td>
+      <td><span class="due ${dueClass(x.followup)}">${esc(x.followup||'')}</span></td>
+      <td class="no-print"><button class="btn tiny" onclick="openTemplate(${x.id})">Action</button> <button class="btn tiny danger" onclick="del('contacts',${x.id})">Del</button></td>
+    </tr>`).join('');
+  const tb=document.querySelector('#contactsTable tbody');
+  tb.innerHTML=rows||`<tr><td colspan="7" class="empty">No contacts yet. Add your first one above and it will appear in the journey board.</td></tr>`;
+}
+
+function renderBoard(){
+  const board=document.getElementById('board');
+  board.innerHTML=STAGES.map(s=>{
+    const items=db.contacts.filter(c=>c.stage===s.key);
+    const cards=items.map(c=>{
+      const i=STAGE_KEYS.indexOf(c.stage);
+      return `<div class="jcard">
+        <div class="jn">${esc(c.name)}</div>
+        <div class="jm">${esc(c.type)}${c.value?' · '+money(c.value):''}</div>
+        <div class="act">${esc((c.nextAction||s.action).slice(0,90))}${(c.nextAction||s.action).length>90?'…':''}</div>
+        <div class="due ${dueClass(c.followup)}">${c.followup?'Follow-up: '+esc(c.followup):'No follow-up set'}</div>
+        <div class="jbtns">
+          <button class="nav-arrow" ${i===0?'disabled style=opacity:.3':''} onclick="moveStage(${c.id},-1)">◀</button>
+          <button class="btn tiny" onclick="openTemplate(${c.id})">Action</button>
+          <button class="nav-arrow" ${i===STAGE_KEYS.length-1?'disabled style=opacity:.3':''} onclick="moveStage(${c.id},1)">▶</button>
+        </div>
+      </div>`;
+    }).join('')||`<div class="small" style="padding:8px;color:var(--muted)">No one here yet.</div>`;
+    return `<div class="col">
+      <div class="colhead"><span class="name">${s.key}</span><span class="cnt">${items.length}</span></div>
+      <div class="coltag">${s.tag}</div>${cards}</div>`;
+  }).join('');
+  document.getElementById('stageGuide').innerHTML='<b>How the flow works:</b> ◀ and ▶ move a contact one stage. Each move auto-sets the next action and a follow-up date. Press <b>Action</b> for a copy-ready message in your voice. Reaching <b>Commerce</b> marks the contact a Client.';
+}
+
+function renderFollowups(){
+  const rows=db.contacts.filter(c=>c.followup)
+    .sort((a,b)=>new Date(a.followup)-new Date(b.followup))
+    .map(c=>`<tr>
+      <td><span class="due ${dueClass(c.followup)}"><b>${esc(c.followup)}</b></span></td>
+      <td>${esc(c.name)}</td><td><span class="badge">${esc(c.stage)}</span></td>
+      <td class="small">${esc(c.nextAction||stageDef(c.stage).action)}</td>
+      <td class="no-print"><button class="btn tiny" onclick="openTemplate(${c.id})">Action</button> <button class="btn tiny secondary" onclick="markFollowed(${c.id})">Done</button></td>
+    </tr>`).join('');
+  document.querySelector('#followTable tbody').innerHTML=rows||`<tr><td colspan="5" class="empty">No follow-ups scheduled. Add contacts or advance them in the journey to generate follow-ups.</td></tr>`;
+}
+
+function table(id,group,cols,emptyMsg){
+  const tb=document.querySelector('#'+id+' tbody');
+  if(!db[group].length){tb.innerHTML=`<tr><td colspan="${cols.length+1}" class="empty">${emptyMsg}</td></tr>`;return}
+  tb.innerHTML=db[group].map(x=>`<tr>${cols.map(c=>{
+    if(c==='url'||c==='repo')return `<td>${link(x[c])}</td>`;
+    if(c==='revenue')return `<td>${money((Number(x.price)||0)*(Number(x.sales)||0))}</td>`;
+    if(c==='price'||c==='amount'||c==='paid'||c==='value')return `<td>${x[c]?money(x[c]):''}</td>`;
+    return `<td>${esc(x[c])}</td>`;
+  }).join('')}<td class="no-print"><button class="btn tiny danger" onclick="del('${group}',${x.id})">Del</button></td></tr>`).join('');
+}
+
+function renderAll(){
+  renderContacts();renderBoard();renderFollowups();
+  table('productsTable','products',['title','category','price','sales','revenue','platform','notes'],'No products yet.');
+  table('appsTable','apps',['name','status','url','repo','price','features'],'No apps yet.');
+  table('studentsTable','students',['student','course','progress','paid','certificate','notes'],'No students yet.');
+  table('tasksTable','tasks',['task','priority','status','due','category','notes'],'No tasks yet.');
+  table('financeTable','finance',['date','type','source','amount','halal','notes'],'No entries yet.');
+  table('complianceTable','compliance',['item','status','area','notes'],'No reviews yet.');
+}
+
+/* ===================== METRICS ===================== */
+function calc(){
+  const revenue=db.finance.filter(x=>x.type==='Revenue').reduce((a,x)=>a+Number(x.amount||0),0)
+    +db.products.reduce((a,x)=>a+(Number(x.price||0)*Number(x.sales||0)),0);
+  const expenses=db.finance.filter(x=>x.type==='Expense').reduce((a,x)=>a+Number(x.amount||0),0);
+  const leads=db.contacts.filter(c=>!['Commerce','Continuity'].includes(c.stage)).length;
+  const due=db.contacts.filter(c=>c.followup&&new Date(c.followup)<=new Date(todayStr())).length;
+  const review=db.finance.filter(x=>x.halal==='Needs Review').length+db.compliance.filter(x=>(x.status||'').includes('Review')).length;
+
+  set('mContacts',db.contacts.length);set('mLeads',leads);set('mRevenue',money(revenue));set('mDue',due);
+  set('revTotal',money(revenue));set('expTotal',money(expenses));set('profitTotal',money(revenue-expenses));set('reviewTotal',review);
+
+  /* funnel */
+  document.getElementById('funnel').innerHTML=STAGES.map(s=>{
+    const n=db.contacts.filter(c=>c.stage===s.key).length;
+    return `<div class="fstep"><div class="n">${n}</div><div class="v">${s.key}</div></div>`;
+  }).join('');
+  const won=db.contacts.filter(c=>['Commerce','Continuity'].includes(c.stage)).length;
+  document.getElementById('funnelText').textContent=`${db.contacts.length} contacts in the pipeline · ${won} have reached Commerce or Continuity.`;
+
+  /* goal */
+  const goal=Number(db.settings.goal||1000);
+  const pct=Math.min(100,goal?revenue/goal*100:0);
+  document.getElementById('goalBar').style.width=pct+'%';
+  document.getElementById('goalText').textContent=`${money(revenue)} recorded against ${money(goal)} goal (${pct.toFixed(1)}%).`;
+}
+function set(id,v){const el=document.getElementById(id);if(el)el.textContent=v}
+function saveSettings(){db.settings.goal=document.getElementById('goal').value||1000;save()}
+
+/* ===================== STAGE DROPDOWNS ===================== */
+function buildStageSelectors(){
+  const ns=document.getElementById('newStage');
+  ns.innerHTML=STAGES.map(s=>`<option value="${s.key}">${s.key} — ${s.tag}</option>`).join('');
+  const sf=document.getElementById('stageFilter');
+  sf.innerHTML='<option value="">All stages</option>'+STAGES.map(s=>`<option value="${s.key}">${s.key}</option>`).join('');
+}
+
+/* ===================== NAV ===================== */
+function showTab(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  refreshAll();window.scrollTo(0,0);
+}
+
+/* ===================== EXPORT / IMPORT ===================== */
+function copyTable(id){
+  const text=[...document.querySelectorAll('#'+id+' tr')].map(r=>[...r.children].filter(c=>!c.classList.contains('no-print')).map(c=>c.innerText.replace(/\s+/g,' ').trim()).join('\t')).join('\n');
+  navigator.clipboard.writeText(text).then(()=>alert('Table copied.'));
+}
+function exportJSON(){downloadBlob(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),'c2c-crm-backup.json')}
+function importJSON(e){const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{db=JSON.parse(r.result);groups.forEach(g=>{if(!db[g])db[g]=[]});if(!db.settings)db.settings={goal:1000};db.contacts.forEach(c=>{if(!STAGE_KEYS.includes(c.stage))c.stage='Creed'});save();alert('Backup imported.')}catch(err){alert('That file could not be read as a valid backup.')}};r.readAsText(file)}
+function downloadCSV(group){
+  const data=db[group];if(!data.length){alert('No data to export in this section.');return}
+  const keys=[...new Set(data.flatMap(Object.keys))].filter(k=>k!=='history');
+  const csv=[keys.join(',')].concat(data.map(row=>keys.map(k=>'"'+String(row[k]??'').replace(/"/g,'""')+'"').join(','))).join('\n');
+  downloadBlob(new Blob([csv],{type:'text/csv'}),group+'.csv');
+}
+function downloadBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+function resetAll(){if(confirm('This deletes ALL CRM data stored in this browser. Export a backup first. Continue?')){localStorage.removeItem(DBKEY);location.reload()}}
+
+/* ===================== BOOT ===================== */
+function refreshAll(){
+  const g=document.getElementById('goal');if(g)g.value=db.settings.goal||1000;
+  renderAll();calc();
+}
+buildStageSelectors();
+refreshAll();
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+</script>
+</body>
+</html>
